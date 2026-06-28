@@ -13,7 +13,8 @@ from pathlib import Path
 
 import torch
 import torch.optim as optim
-from torch.cuda.amp import GradScaler, autocast
+from torch.cuda.amp import GradScaler
+from torch.amp import autocast
 
 from dataset import get_dataloaders
 from losses import BCEDiceLoss, dice_metric, REGION_NAMES
@@ -34,7 +35,7 @@ def train_epoch(model, loader, optimizer, criterion, scaler, device):
 
         optimizer.zero_grad(set_to_none=True)
 
-        with autocast():
+        with autocast("cuda"):
             logits = model(images)
             loss   = criterion(logits, labels)
 

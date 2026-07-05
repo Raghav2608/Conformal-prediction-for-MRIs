@@ -13,9 +13,7 @@ from pathlib import Path
 
 import torch
 import torch.optim as optim
-from torch.cuda.amp import GradScaler
-from torch.amp import autocast
-
+from torch.amp import autocast,GradScaler
 from dataset import get_dataloaders
 from losses import BCEDiceLoss, dice_metric, REGION_NAMES
 from model import UNet3D
@@ -116,7 +114,7 @@ def main(args):
     )
 
     criterion = BCEDiceLoss(bce_weight=0.5, dice_weight=0.5)
-    scaler    = GradScaler(enabled=device.type == "cuda")
+    scaler    = GradScaler(device="cuda")
 
     # ── Resume from checkpoint ─────────────────
     start_epoch   = 0
